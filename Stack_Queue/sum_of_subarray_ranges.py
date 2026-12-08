@@ -108,7 +108,7 @@ class Solution:
 
 if __name__ == "__main__":
 
-    arr = [1, 4, 3, 2]
+    arr = [1, 2,3]
 
     sol = Solution()
 

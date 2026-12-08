@@ -16,7 +16,7 @@ class Solution:
 
 
 if __name__ == "__main__":
-    arr = [5,4,3,10,9]
+    arr = [5,4,3,10,9,11]
     sol = Solution()
     ans = sol.next_smaller_element(arr)
     print(ans)
