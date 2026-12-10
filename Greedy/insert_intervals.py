@@ -23,6 +23,35 @@ class Solution:
 
         return ans
 
+    # Approach 2: Three-phase linear scan (optimal)
+    # intervals are already sorted and non-overlapping, so no sort needed
+    # TC: O(n)  SC: O(n) for output
+    def insertIntervalOptimal(self, intervals, newInterval):
+
+        ans = []
+        i = 0
+        n = len(intervals)
+        start, end = newInterval
+
+        # 1. intervals completely LEFT of newInterval (end before new starts)
+        while i < n and intervals[i][1] < start:
+            ans.append(intervals[i])
+            i += 1
+
+        # 2. overlapping intervals -> merge into newInterval
+        while i < n and intervals[i][0] <= end:
+            start = min(start, intervals[i][0])
+            end = max(end, intervals[i][1])
+            i += 1
+        ans.append([start, end])
+
+        # 3. intervals completely RIGHT of newInterval
+        while i < n:
+            ans.append(intervals[i])
+            i += 1
+
+        return ans
+
 
 if __name__ == "__main__":
 
@@ -30,6 +59,10 @@ if __name__ == "__main__":
     newInterval = [5, 6]
 
     sol = Solution()
-    ans = sol.insertInterval(intervals, newInterval)
 
-    print(ans)
+    # Approach 2 first, since Approach 1 appends to the input list
+    ans2 = sol.insertIntervalOptimal(intervals, newInterval)
+    print("Approach 2:", ans2)
+
+    ans = sol.insertInterval(intervals, newInterval)
+    print("Approach 1:", ans)
