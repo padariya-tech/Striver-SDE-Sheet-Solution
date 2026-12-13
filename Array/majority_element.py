@@ -14,6 +14,8 @@ class Solution:
             else:
                 cnt -= 1
 
+        # verify: reset cnt, otherwise leftover vote count gets added
+        cnt = 0
         for i in range(n):
             if nums[i] == ele1:
                 cnt += 1

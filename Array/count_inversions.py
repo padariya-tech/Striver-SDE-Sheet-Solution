@@ -4,17 +4,19 @@ class Solution:
         start = i
         ans = []
         result = 0
-        j = mid
+        # left half = [start .. mid], right half = [mid+1 .. end]
+        j = mid + 1
         while i <= mid and j <= end:
             if nums[i] <= nums[j]:
                 ans.append(nums[i])
                 i += 1
             else:
                 ans.append(nums[j])
-                result += (mid - i)
+                # left is sorted -> nums[i..mid] all > nums[j]
+                result += (mid - i + 1)
                 j += 1
 
-        while i < mid:
+        while i <= mid:
             ans.append(nums[i])
             i += 1
 
