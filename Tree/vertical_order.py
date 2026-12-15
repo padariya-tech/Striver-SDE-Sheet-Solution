@@ -76,8 +76,8 @@ def main():
     a.left = b
     a.right = c
 
-    b.left = d
-    b.right = e
+    b.left = e
+    b.right = d
 
     c.left = f
     c.right = g
