@@ -44,3 +44,6 @@ if __name__ == "__main__":
     answer = sol.ladderLength(beginWord, endWord, wordList)
 
     print(answer)
+# N        →  queue: each word is popped once
+# L        →  each position in the word
+# 26       →  each letter tried at that position
