@@ -10,7 +10,9 @@ class Solution:
         dist[0] = 0
 
         while q:  # runs for V time
-            node,w = heapq.heappop(q) # log ( heap size)
+            d,node = heapq.heappop(q) # log ( heap size)  -> heap stores (distance, node)
+            if d > dist[node]:  # stale entry, a shorter path was already found
+                continue
             for neighbor in adj_list[node]:
                 if dist[neighbor[0]] > dist[node] + neighbor[1]: # all the edges ( V-1 if it is dence graph )
                     # number of edges of every node above part
