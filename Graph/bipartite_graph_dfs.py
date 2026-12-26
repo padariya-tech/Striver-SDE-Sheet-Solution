@@ -7,15 +7,17 @@
 
 from collections import deque
 class Solution:
-    def dfs(self,node,adj_list,color):
+    def dfs(self,node,c,adj_list,color):
 
-        color[node] = 1
+        color[node] = c   # colour passed in by the parent (not always 1)
 
         for neighbor in adj_list[node]:
             if color[neighbor] == -1:
-                if self.dfs(neighbor,adj_list,color) == False:
+                # uncoloured -> give it the OPPOSITE colour
+                if self.dfs(neighbor,1-c,adj_list,color) == False:
                     return False
-            if color[neighbor] == color[node]:
+            elif color[neighbor] == color[node]:
+                # already coloured with the SAME colour -> conflict
                 return False
         return True
     
@@ -25,7 +27,7 @@ class Solution:
 
         for i in range(n):
             if color[i] == -1:
-                if self.dfs(i, adj_list, color) == False:
+                if self.dfs(i, 0, adj_list, color) == False:   # start each component with colour 0
                     return False
 
         return True
