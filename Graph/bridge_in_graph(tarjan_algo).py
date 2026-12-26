@@ -1,8 +1,33 @@
+import sys
 from typing import List
-# Tarjan's algorithm — it's simply a way to check for the presence of a back edge. 
-# The low value of a node helps us determine whether there's an alternate path (a back edge) to one of its ancestors in the DFS tree. 
-# If such a back edge exists, it means that node is not the root of a strongly connected component (SCC), 
-# because we can reach an earlier ancestor without having to backtrack through it
+
+# DFS goes as deep as n nodes (e.g. a straight chain); Python's default limit is 1000
+# Locally (Python 3.9) this works up to ~20k depth; deeper overflows the C stack
+# and crashes -> for that, use an iterative DFS with an explicit stack.
+sys.setrecursionlimit(10**6)
+
+# Bridges in Graph (Tarjan's algorithm) — undirected graph
+#
+# Bridge = an edge whose removal splits the graph into more components.
+#
+# tin[node] = time DFS first reached node
+# low[node] = smallest tin reachable from node's DFS subtree
+#             WITHOUT using the edge to its parent
+#
+# Tree edge node -> neighbour:  low[node] = min(low[node], low[neighbour])
+#   bridge if low[neighbour] > tin[node]
+#   -> neighbour's subtree cannot climb back to node or above,
+#      so this edge is its only connection
+# Back edge (neighbour already visited, not parent):
+#   low[node] = min(low[node], tin[neighbour])
+#
+# Parent edge is skipped, otherwise every child could "climb back"
+# through the edge it came down and no edge would ever be a bridge.
+# Note: skipping by parent NODE breaks with duplicate edges (u-v twice);
+#       for multigraphs skip by edge id instead.
+#
+# Time:  O(V + E)
+# Space: O(V + E) for adjacency list + O(V) recursion stack
 class Solution:
 
     def __init__(self):
