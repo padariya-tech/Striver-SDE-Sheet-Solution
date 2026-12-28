@@ -5,7 +5,7 @@ class Solution:
             return 0
         
         idx = i
-        for idx in dp:
+        if idx in dp:
             return dp[idx]
         ans = float("inf")
         for j in range(1,k+1):
