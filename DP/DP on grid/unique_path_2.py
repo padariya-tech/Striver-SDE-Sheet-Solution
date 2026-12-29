@@ -2,14 +2,15 @@ class Solution:
     def unique_paths_2(self,i,j,grid,dp):
 
 
+        if grid[i][j] == 1:
+            return 0
+        
         if i == 0 and j == 0:
             return 1
         
         if i < 0 or j < 0 :
             return 0
         
-        if grid[i][j] == 1:
-            return 0
         
         idx = (i,j)
         if idx in dp:
