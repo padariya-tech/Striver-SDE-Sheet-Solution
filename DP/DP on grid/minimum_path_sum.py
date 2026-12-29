@@ -8,8 +8,8 @@ class Solution:
             return grid[i][j]
         
         idx = (i,j)
-        for idx in dp:
-            dp[idx]
+        if idx in dp:
+            return dp[idx]
 
         left = self.min_path_sum(i-1,j,grid,dp)
         right = self.min_path_sum(i,j-1,grid,dp)
