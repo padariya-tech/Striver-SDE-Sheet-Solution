@@ -8,8 +8,8 @@ class Solution:
         if idx in dp:
             return dp[idx]
 
-        down = sol.min_tringle_sum(i+1,j,arr,dp)
-        diagonal = sol.min_tringle_sum(i+1,j+1,arr,dp)
+        down = self.min_tringle_sum(i+1,j,arr,dp)
+        diagonal = self.min_tringle_sum(i+1,j+1,arr,dp)
 
         ans = arr[i][j] + min(down,diagonal)
 
