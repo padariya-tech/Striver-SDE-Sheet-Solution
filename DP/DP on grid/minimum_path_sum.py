@@ -1,0 +1,30 @@
+class Solution:
+    def min_path_sum(self,i,j,grid,dp):
+
+        if i < 0 or j < 0:
+            return float('inf')
+        
+        if i == 0 and j == 0:
+            return grid[i][j]
+        
+        idx = (i,j)
+        for idx in dp:
+            dp[idx]
+
+        left = self.min_path_sum(i-1,j,grid,dp)
+        right = self.min_path_sum(i,j-1,grid,dp)
+
+        total = grid[i][j] + min(left,right)
+        dp[idx] = total
+        return total
+
+
+if __name__ == "__main__":
+
+    sol = Solution()
+    grid = [[1,3,1],[1,5,1],[4,2,1]]
+    m = len(grid)
+    n = len(grid[0])
+    dp = {}
+    ans = sol.min_path_sum(m-1,n-1,grid,dp)
+    print(ans)
