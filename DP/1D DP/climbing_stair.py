@@ -14,7 +14,11 @@ class Solution:
         if n <= 0:
             return 0
 
-        return self.helper(n-1) + self.helper(n-2)
+        if n in dp:
+            return dp[n]
+
+        dp[n] = self.helper(n-1,dp) + self.helper(n-2,dp)
+        return dp[n]
     
     def climbStairs(self, n: int) -> int:
         dp = {}

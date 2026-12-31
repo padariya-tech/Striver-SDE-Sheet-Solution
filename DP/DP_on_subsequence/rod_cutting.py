@@ -6,6 +6,10 @@
 # TC: O(n*n)
 # SC: O(n*n) for dp + O(n) recursion stack
 
+import sys
+sys.setrecursionlimit(20000)
+
+
 class Solution:
     def rod_cutting(self,i,length,price,dp):
         if i == -1:

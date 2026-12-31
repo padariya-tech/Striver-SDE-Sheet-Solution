@@ -6,6 +6,10 @@
 # TC: O(n*amount)
 # SC: O(n*amount) for dp + O(n+amount) recursion stack
 
+import sys
+sys.setrecursionlimit(20000)
+
+
 class Solution:
 
     def min_coins(self,i,target,coins,dp):
