@@ -1,3 +1,10 @@
+# Unique Paths II
+# Same as Unique Paths, but some cells have obstacles (1 = blocked).
+# A blocked cell has 0 paths.
+#
+# TC: O(m*n)
+# SC: O(m*n) for dp + O(m+n) recursion stack
+
 class Solution:
     def unique_paths_2(self,i,j,grid,dp):
 

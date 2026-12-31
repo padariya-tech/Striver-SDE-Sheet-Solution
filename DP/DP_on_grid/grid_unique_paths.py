@@ -1,3 +1,10 @@
+# Unique Paths
+# Count the paths from top-left to bottom-right, moving only right or down.
+# paths(i,j) = paths(i-1,j) + paths(i,j-1)
+#
+# TC: O(m*n)
+# SC: O(m*n) for dp + O(m+n) recursion stack
+
 class Solution:
     def unique_paths(self,i,j,dp):
 

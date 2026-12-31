@@ -1,3 +1,11 @@
+# Triangle Minimum Path Sum
+# Go from the top to any cell in the last row, moving to j or j+1 each time.
+# Find the minimum path sum.
+# cost(i,j) = arr[i][j] + min(cost(i+1,j), cost(i+1,j+1))
+#
+# TC: O(n*n), n = number of rows
+# SC: O(n*n) for dp + O(n) recursion stack
+
 class Solution:
     def min_tringle_sum(self,i,j,arr,dp):
 

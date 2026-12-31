@@ -1,3 +1,11 @@
+# Partition Equal Subset Sum
+# Check if the array can be split into two groups with equal sum.
+# Each group must be total/2, so an odd total is not possible.
+# This becomes: subset sum with target total/2.
+#
+# TC: O(n*sum(arr))
+# SC: O(n*sum(arr)) for dp + O(n) recursion stack
+
 class Solution:
 
     def subset_sum(self,i,target,arr,dp):

@@ -1,3 +1,10 @@
+# Maximum Sum of Non-Adjacent Elements
+# Find the maximum sum without picking two adjacent elements.
+# Pick arr[i] and go to i-2, or skip it and go to i-1. Take the max.
+#
+# TC: O(n)
+# SC: O(n) for dp + O(n) recursion stack
+
 class Solution:
     def max_sum(self,i,arr,dp):
 

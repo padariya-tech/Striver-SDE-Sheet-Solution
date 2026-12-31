@@ -1,3 +1,11 @@
+# Ninja's Training
+# Each day do one of 3 activities, but not the same one on two days in a row.
+# Find the maximum total points.
+# State is (day, last), where last is the activity not allowed (3 = no limit).
+#
+# TC: O(n*4*3) = O(n)
+# SC: O(n*4) for dp + O(n) recursion stack
+
 class Solution:
     def ninja_training(self,day,last,arr,dp):
 

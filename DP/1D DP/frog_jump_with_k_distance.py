@@ -1,3 +1,10 @@
+# Frog Jump with K Distance
+# Same as Frog Jump, but the frog can jump up to k stones at a time.
+# At each stone try all jumps from 1 to k and take the min cost.
+#
+# TC: O(n*k)
+# SC: O(n) for dp + O(n) recursion stack
+
 class Solution:
 
     def frog_jump_k(self,i,arr,dp,k):

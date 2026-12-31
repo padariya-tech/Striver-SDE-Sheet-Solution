@@ -1,3 +1,11 @@
+# Count Square Submatrices with All Ones
+# dp[i][j] = side of the largest all-ones square ending at (i,j),
+# which is also the number of squares ending there.
+# dp[i][j] = 1 + min(up, left, diagonal). The answer is the sum of all dp values.
+#
+# TC: O(m*n)
+# SC: O(m*n) for dp
+
 class Solution:
 
     def largest_square(self,i,j,matrix,dp):

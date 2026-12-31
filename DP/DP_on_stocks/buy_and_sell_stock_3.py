@@ -1,3 +1,11 @@
+# Best Time to Buy and Sell Stock III
+# At most 2 transactions.
+# State is (day, can_buy, cap), where cap is the transactions left.
+# cap goes down by 1 on each sell.
+#
+# TC: O(n*2*2) = O(n)
+# SC: O(n*2*2) for dp + O(n) recursion stack
+
 class Solution:
     def max_profit(self,day,can_buy,cap,stocks,dp):
 

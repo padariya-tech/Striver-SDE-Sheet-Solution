@@ -1,3 +1,10 @@
+# Best Time to Buy and Sell Stock II
+# Unlimited transactions, but hold only one stock at a time.
+# State is (day, can_buy): buy or skip, sell or skip. Take the max.
+#
+# TC: O(n*2) = O(n)
+# SC: O(n*2) for dp + O(n) recursion stack
+
 class Solution:
     def max_profit(self,day,can_buy,stocks,dp):
 

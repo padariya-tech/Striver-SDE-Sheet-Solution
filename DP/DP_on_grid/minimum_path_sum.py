@@ -1,3 +1,11 @@
+# Minimum Path Sum
+# Find the smallest sum path from top-left to bottom-right,
+# moving only right or down.
+# cost(i,j) = grid[i][j] + min(cost(i-1,j), cost(i,j-1))
+#
+# TC: O(m*n)
+# SC: O(m*n) for dp + O(m+n) recursion stack
+
 class Solution:
     def min_path_sum(self,i,j,grid,dp):
 

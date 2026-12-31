@@ -1,3 +1,10 @@
+# Best Time to Buy and Sell Stock with Transaction Fee
+# Unlimited transactions, but pay a fee for each one.
+# Same as Stock II, but subtract the fee when selling.
+#
+# TC: O(n*2) = O(n)
+# SC: O(n*2) for dp + O(n) recursion stack
+
 class Solution:
     def max_profit(self,day,can_buy,stocks,fee,dp):
 

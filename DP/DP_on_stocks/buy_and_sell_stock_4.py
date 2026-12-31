@@ -1,3 +1,9 @@
+# Best Time to Buy and Sell Stock IV
+# At most k transactions. Same as Stock III, but cap starts at k.
+#
+# TC: O(n*2*k) = O(n*k)
+# SC: O(n*2*k) for dp + O(n) recursion stack
+
 class Solution:
     def max_profit(self,day,can_buy,cap,stocks,dp):
 

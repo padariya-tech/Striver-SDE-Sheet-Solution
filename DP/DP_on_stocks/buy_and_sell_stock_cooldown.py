@@ -1,3 +1,10 @@
+# Best Time to Buy and Sell Stock with Cooldown
+# Unlimited transactions, but wait one day after selling before buying again.
+# Same as Stock II, but selling goes to day+2.
+#
+# TC: O(n*2) = O(n)
+# SC: O(n*2) for dp + O(n) recursion stack
+
 class Solution:
     def max_profit(self,day,can_buy,stocks,dp):
 

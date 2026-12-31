@@ -1,3 +1,11 @@
+# Frog Jump
+# Frog jumps 1 or 2 stones at a time, cost is the height difference.
+# Find the minimum cost to reach the last stone.
+# At each stone take the min of the 1-step and 2-step jump.
+#
+# TC: O(n)
+# SC: O(n) for dp + O(n) recursion stack
+
 class Solution:
 
     def frog_jump(self,i,arr,dp):

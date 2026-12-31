@@ -1,3 +1,10 @@
+# Subset Sum Equals K
+# Check if any subset adds up to exactly the target.
+# Pick or skip each element. True if either choice works.
+#
+# TC: O(n*sum(arr))
+# SC: O(n*sum(arr)) for dp + O(n) recursion stack
+
 class Solution:
 
     def subset_sum(self,i,target,arr,dp):

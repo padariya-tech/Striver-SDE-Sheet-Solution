@@ -1,3 +1,11 @@
+# House Robber II
+# Houses are in a circle, so the first and last cannot both be robbed.
+# Find the maximum money without robbing two adjacent houses.
+# Solve twice (skip last house, skip first house) and take the max.
+#
+# TC: O(n)
+# SC: O(n) for dp + O(n) recursion stack
+
 class Solution:
 
     def max_sum(self,i,arr,dp):

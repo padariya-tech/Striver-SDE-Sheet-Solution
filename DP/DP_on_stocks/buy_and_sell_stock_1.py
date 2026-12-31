@@ -1,3 +1,10 @@
+# Best Time to Buy and Sell Stock I
+# Buy once and sell once on a later day for the maximum profit.
+# Track the minimum price so far and check the profit of selling each day.
+#
+# TC: O(n)
+# SC: O(1)
+
 class Solution:
 
     def max_profit(self, prices):

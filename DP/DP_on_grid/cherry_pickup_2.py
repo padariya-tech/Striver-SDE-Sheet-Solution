@@ -1,3 +1,11 @@
+# Cherry Pickup II
+# Two robots start at the top-left and top-right corners and move down together.
+# Find the maximum cherries collected (a shared cell counts once).
+# State is (row, col1, col2). Try all 3*3 = 9 moves and take the max.
+#
+# TC: O(n*m*m*9), n = rows, m = columns
+# SC: O(n*m*m) for dp + O(n) recursion stack
+
 class Solution:
     def cherry_pickup_2(self,i,j1,j2,grid,dp):
 
